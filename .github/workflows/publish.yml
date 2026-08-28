@@ -1,0 +1,52 @@
+name: Publish to NuGet (Trusted Publishing)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version_override:
+        description: 'Optional package version override (e.g., 1.0.0)'
+        required: false
+        type: string
+
+jobs:
+  build-and-publish:
+    runs-on: windows-latest
+    permissions:
+      id-token: write # Required for OIDC token issuance with NuGet.org
+      contents: read
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            9.0.x
+
+      - name: Install .NET MAUI Workloads
+        run: dotnet workload install maui
+
+      - name: Build and Pack Library
+        run: |
+          $versionParam = ""
+          if ("${{ inputs.version_override }}" -ne "") {
+            $versionParam = "-p:PackageVersion=${{ inputs.version_override }}"
+          }
+          dotnet pack src/MAUI.Material/MAUI.Material.csproj -c Release -o ./artifacts $versionParam
+
+      - name: NuGet OIDC Login (Trusted Publishing)
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_OWNER || github.repository_owner }}
+
+      - name: Publish to NuGet.org
+        run: |
+          dotnet nuget push ./artifacts/*.nupkg --source https://api.nuget.org/v3/index.json --skip-duplicate
