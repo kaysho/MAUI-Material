@@ -1,6 +1,10 @@
 <Solution>
-  <Folder Name="/sample/" />
+  <Folder Name="/sample/">
+    <Project Path="D:/source/repos/MAUI.Material/sample/MaterialSample/MaterialSample.csproj">
+      <Deploy Solution="Debug|*" />
+    </Project>
+  </Folder>
   <Folder Name="/src/">
-    <Project Path="src/MAUI.Material/MAUI.Material.csproj" />
+    <Project Path="D:/source/repos/MAUI.Material/src/MAUI.Material/MAUI.Material.csproj" />
   </Folder>
 </Solution>

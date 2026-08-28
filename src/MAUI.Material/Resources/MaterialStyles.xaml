@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary
+    x:Class="MAUI.Material.Resources.MaterialStyles"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Style x:Key="Material.TypeScale.H1" TargetType="Label">
+        <Setter Property="FontFamily" Value="{DynamicResource Material.FontFamily.H1}" />
+        <Setter Property="FontSize" Value="{DynamicResource Material.FontSize.H1}" />
+        <Setter Property="CharacterSpacing" Value="{DynamicResource Material.LetterSpacing.H1}" />
+        <Setter Property="LineHeight" Value="{DynamicResource Material.LineHeight}" />
+    </Style>
+    <Style x:Key="Material.TypeScale.H2" TargetType="Label">
+        <Setter Property="FontFamily" Value="{DynamicResource Material.FontFamily.H2}" />
+        <Setter Property="FontSize" Value="{DynamicResource Material.FontSize.H2}" />
+        <Setter Property="CharacterSpacing" Value="{DynamicResource Material.LetterSpacing.H2}" />
+        <Setter Property="LineHeight" Value="{DynamicResource Material.LineHeight}" />
+    </Style>
+    <Style x:Key="Material.TypeScale.H3" TargetType="Label">
+        <Setter Property="FontFamily" Value="{DynamicResource Material.FontFamily.H3}" />
+        <Setter Property="FontSize" Value="{DynamicResource Material.FontSize.H3}" />
+        <Setter Property="CharacterSpacing" Value="{DynamicResource Material.LetterSpacing.H3}" />
+        <Setter Property="LineHeight" Value="{DynamicResource Material.LineHeight}" />
+    </Style>
+    <Style x:Key="Material.TypeScale.H4" TargetType="Label">
+        <Setter Property="FontFamily" Value="{DynamicResource Material.FontFamily.H4}" />
+        <Setter Property="FontSize" Value="{DynamicResource Material.FontSize.H4}" />
+        <Setter Property="CharacterSpacing" Value="{DynamicResource Material.LetterSpacing.H4}" />
+        <Setter Property="LineHeight" Value="{DynamicResource Material.LineHeight}" />
+    </Style>
+    <Style x:Key="Material.TypeScale.H5" TargetType="Label">
+        <Setter Property="FontFamily" Value="{DynamicResource Material.FontFamily.H5}" />
+        <Setter Property="FontSize" Value="{DynamicResource Material.FontSize.H5}" />
+        <Setter Property="CharacterSpacing" Value="{DynamicResource Material.LetterSpacing.H5}" />
+        <Setter Property="LineHeight" Value="{DynamicResource Material.LineHeight}" />
+    </Style>
+    <Style x:Key="Material.TypeScale.H6" TargetType="Label">
+        <Setter Property="FontFamily" Value="{DynamicResource Material.FontFamily.H6}" />
+        <Setter Property="FontSize" Value="{DynamicResource Material.FontSize.H6}" />
+        <Setter Property="CharacterSpacing" Value="{DynamicResource Material.LetterSpacing.H6}" />
+        <Setter Property="LineHeight" Value="{DynamicResource Material.LineHeight}" />
+    </Style>
+    <Style x:Key="Material.TypeScale.Subtitle1" TargetType="Label">
+        <Setter Property="FontFamily" Value="{DynamicResource Material.FontFamily.Subtitle1}" />
+        <Setter Property="FontSize" Value="{DynamicResource Material.FontSize.Subtitle1}" />
+        <Setter Property="CharacterSpacing" Value="{DynamicResource Material.LetterSpacing.Subtitle1}" />
+        <Setter Property="LineHeight" Value="{DynamicResource Material.LineHeight}" />
+    </Style>
+    <Style x:Key="Material.TypeScale.Subtitle2" TargetType="Label">
+        <Setter Property="FontFamily" Value="{DynamicResource Material.FontFamily.Subtitle2}" />
+        <Setter Property="FontSize" Value="{DynamicResource Material.FontSize.Subtitle2}" />
+        <Setter Property="CharacterSpacing" Value="{DynamicResource Material.LetterSpacing.Subtitle2}" />
+        <Setter Property="LineHeight" Value="{DynamicResource Material.LineHeight}" />
+    </Style>
+    <Style x:Key="Material.TypeScale.Body1" TargetType="Label">
+        <Setter Property="FontFamily" Value="{DynamicResource Material.FontFamily.Body1}" />
+        <Setter Property="FontSize" Value="{DynamicResource Material.FontSize.Body1}" />
+        <Setter Property="CharacterSpacing" Value="{DynamicResource Material.LetterSpacing.Body1}" />
+        <Setter Property="LineHeight" Value="{DynamicResource Material.LineHeight}" />
+    </Style>
+    <Style x:Key="Material.TypeScale.Body2" TargetType="Label">
+        <Setter Property="FontFamily" Value="{DynamicResource Material.FontFamily.Body2}" />
+        <Setter Property="FontSize" Value="{DynamicResource Material.FontSize.Body2}" />
+        <Setter Property="CharacterSpacing" Value="{DynamicResource Material.LetterSpacing.Body2}" />
+        <Setter Property="LineHeight" Value="{DynamicResource Material.LineHeight}" />
+    </Style>
+    <Style x:Key="Material.TypeScale.Button" TargetType="Label">
+        <Setter Property="FontFamily" Value="{DynamicResource Material.FontFamily.Button}" />
+        <Setter Property="FontSize" Value="{DynamicResource Material.FontSize.Button}" />
+        <Setter Property="CharacterSpacing" Value="{DynamicResource Material.LetterSpacing.Button}" />
+        <Setter Property="TextTransform" Value="Uppercase" />
+    </Style>
+    <Style x:Key="Material.TypeScale.Caption" TargetType="Label">
+        <Setter Property="FontFamily" Value="{DynamicResource Material.FontFamily.Caption}" />
+        <Setter Property="FontSize" Value="{DynamicResource Material.FontSize.Caption}" />
+        <Setter Property="CharacterSpacing" Value="{DynamicResource Material.LetterSpacing.Caption}" />
+        <Setter Property="LineHeight" Value="{DynamicResource Material.LineHeight}" />
+    </Style>
+    <Style x:Key="Material.TypeScale.Overline" TargetType="Label">
+        <Setter Property="FontFamily" Value="{DynamicResource Material.FontFamily.Overline}" />
+        <Setter Property="FontSize" Value="{DynamicResource Material.FontSize.Overline}" />
+        <Setter Property="CharacterSpacing" Value="{DynamicResource Material.LetterSpacing.Overline}" />
+        <Setter Property="TextTransform" Value="Uppercase" />
+    </Style>
+
+</ResourceDictionary>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary
+    x:Class="MAUI.Material.Resources.MaterialColors"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="Material.Color.Primary">#6200EE</Color>
+    <Color x:Key="Material.Color.PrimaryVariant">#6200EE</Color>
+    <Color x:Key="Material.Color.Secondary">#6200EE</Color>
+    <Color x:Key="Material.Color.SecondaryVariant">#0400BA</Color>
+    <Color x:Key="Material.Color.OnPrimary">#FFFFFF</Color>
+    <Color x:Key="Material.Color.OnSecondary">#FFFFFF</Color>
+    <Color x:Key="Material.Color.Background">#EAEAEA</Color>
+    <Color x:Key="Material.Color.Surface">#FFFFFF</Color>
+    <Color x:Key="Material.Color.Error">#B00020</Color>
+    <Color x:Key="Material.Color.OnBackground">#000000</Color>
+    <Color x:Key="Material.Color.OnSurface">#000000</Color>
+    <Color x:Key="Material.Color.OnError">#FFFFFF</Color>
+    <Color x:Key="Material.Button.Outlined.BorderColor">#1E000000</Color>
+
+</ResourceDictionary>

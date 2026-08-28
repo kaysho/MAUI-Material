@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:material="clr-namespace:MAUI.Material;assembly=MAUI.Material"
+             x:Class="MaterialSample.MainPage"
+             Title="Material controls"
+             material:MaterialNavigationPage.AppBarTitleTextAlignment="Center"
+             BackgroundColor="{DynamicResource Material.Color.Background}">
+
+    <Grid>
+    <ScrollView>
+        <VerticalStackLayout Padding="24,40" Spacing="16">
+            <material:MaterialLabel
+                Text="MAUI Material"
+                TypeScale="H4"
+                TextColor="{DynamicResource Material.Color.OnBackground}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <material:MaterialLabel
+                Text="MaterialLabel typography and MaterialButton variants running in the Material sample."
+                TypeScale="Body1"
+                TextColor="{DynamicResource Material.Color.OnBackground}" />
+
+            <material:MaterialCard
+                Margin="0,8"
+                Elevation="2"
+                HorizontalOptions="Fill">
+                <VerticalStackLayout Spacing="4">
+                    <material:MaterialLabel
+                        Text="Material card"
+                        TypeScale="H6"
+                        TextColor="{DynamicResource Material.Color.OnSurface}" />
+                    <material:MaterialLabel
+                        Text="Cards group content and related choices on a raised surface."
+                        TypeScale="Body2"
+                        TextColor="{DynamicResource Material.Color.OnSurface}" />
+                    <material:MaterialRadioButton
+                        Margin="-12,4,-12,-8"
+                        Text="Enable Material components"
+                        IsSelected="True" />
+                    <material:MaterialCheckbox
+                        Margin="-12,-8,-12,-8"
+                        Text="Remember this choice"
+                        IsSelected="True" />
+                    <Grid Margin="0,4,0,0" ColumnDefinitions="*,Auto">
+                        <material:MaterialLabel
+                            Text="Use Material theme"
+                            TypeScale="Body1"
+                            VerticalOptions="Center"
+                            TextColor="{DynamicResource Material.Color.OnSurface}" />
+                        <material:MaterialSwitch
+                            Grid.Column="1"
+                            IsActivated="True"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </material:MaterialCard>
+
+            <material:MaterialLabel
+                Margin="0,12,0,0"
+                Text="ICONS AND CHIPS"
+                TypeScale="Overline"
+                TextColor="{DynamicResource Material.Color.OnBackground}" />
+
+            <HorizontalStackLayout Spacing="12">
+                <material:MaterialIcon
+                    TintColor="{DynamicResource Material.Color.Secondary}"
+                    WidthRequest="32"
+                    HeightRequest="32">
+                    <material:MaterialIcon.Source>
+                        <FontImageSource FontFamily="{x:Static material:MaterialIcons.FontFamily}" Glyph="{x:Static material:MaterialIcons.Star}" />
+                    </material:MaterialIcon.Source>
+                </material:MaterialIcon>
+                <material:MaterialIconButton
+                    TintColor="{DynamicResource Material.Color.Secondary}"
+                    ButtonType="Outlined"
+                    CornerRadius="24">
+                    <material:MaterialIconButton.Image>
+                        <FontImageSource FontFamily="{x:Static material:MaterialIcons.FontFamily}" Glyph="{x:Static material:MaterialIcons.InformationOutline}" />
+                    </material:MaterialIconButton.Image>
+                </material:MaterialIconButton>
+                <material:MaterialMenuButton
+                    x:Name="OptionsMenu"
+                    TintColor="{DynamicResource Material.Color.OnSecondary}"
+                    MenuSelected="OnMenuSelected">
+                    <material:MaterialMenuButton.Image>
+                        <FontImageSource FontFamily="{x:Static material:MaterialIcons.FontFamily}" Glyph="{x:Static material:MaterialIcons.DotsVertical}" />
+                    </material:MaterialMenuButton.Image>
+                </material:MaterialMenuButton>
+            </HorizontalStackLayout>
+
+            <FlexLayout Direction="Row" Wrap="Wrap" JustifyContent="Start">
+                <material:MaterialChip
+                    Margin="0,0,8,8"
+                    Text="Material"
+                    ImageTintColor="{DynamicResource Material.Color.Secondary}">
+                    <material:MaterialChip.Image>
+                        <FontImageSource FontFamily="{x:Static material:MaterialIcons.FontFamily}" Glyph="{x:Static material:MaterialIcons.Star}" />
+                    </material:MaterialChip.Image>
+                </material:MaterialChip>
+                <material:MaterialChip
+                    x:Name="RemovableChip"
+                    Margin="0,0,8,8"
+                    Text="Removable"
+                    ActionImageTintColor="{DynamicResource Material.Color.OnSurface}"
+                    ActionImageTapped="OnChipActionTapped">
+                    <material:MaterialChip.ActionImage>
+                        <FontImageSource FontFamily="{x:Static material:MaterialIcons.FontFamily}" Glyph="{x:Static material:MaterialIcons.Close}" />
+                    </material:MaterialChip.ActionImage>
+                </material:MaterialChip>
+            </FlexLayout>
+
+            <material:MaterialLabel
+                Margin="0,12,0,0"
+                Text="PROGRESS AND RANGE"
+                TypeScale="Overline"
+                TextColor="{DynamicResource Material.Color.OnBackground}" />
+
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                <material:MaterialCircularLoadingView WidthRequest="40" HeightRequest="40" />
+                <material:MaterialSlider
+                    Grid.Column="1"
+                    MinValue="0"
+                    MaxValue="100"
+                    Value="60"
+                    VerticalOptions="Center" />
+            </Grid>
+
+            <material:MaterialLabel
+                Margin="0,12,0,0"
+                Text="DATE AND TIME"
+                TypeScale="Overline"
+                TextColor="{DynamicResource Material.Color.OnBackground}" />
+
+            <material:MaterialDateField
+                Placeholder="Delivery date"
+                HelperText="Choose an optional date" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <material:MaterialDatePicker Format="D" />
+                <material:MaterialTimePicker Grid.Column="1" Format="t" />
+            </Grid>
+
+            <material:MaterialLabel
+                Margin="0,12,0,0"
+                Text="SURFACES AND STATUS"
+                TypeScale="Overline"
+                TextColor="{DynamicResource Material.Color.OnBackground}" />
+
+            <material:MaterialSurface Padding="16" Elevation="3" CornerRadius="12">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                        <material:MaterialLabel Text="Material surface" TypeScale="Subtitle1" />
+                        <material:MaterialLabel Text="Shared elevation and rounded shape" TypeScale="Caption" />
+                    </VerticalStackLayout>
+                    <material:MaterialBadge Grid.Column="1" Text="3" VerticalOptions="Center">
+                        <material:MaterialIconButton
+                            ButtonType="Outlined"
+                            TintColor="{DynamicResource Material.Color.Secondary}">
+                            <material:MaterialIconButton.Image>
+                                <FontImageSource FontFamily="{x:Static material:MaterialIcons.FontFamily}" Glyph="{x:Static material:MaterialIcons.InformationOutline}" />
+                            </material:MaterialIconButton.Image>
+                        </material:MaterialIconButton>
+                    </material:MaterialBadge>
+                </Grid>
+            </material:MaterialSurface>
+
+            <material:MaterialDivider />
+
+            <material:MaterialBanner
+                x:Name="SampleBanner"
+                Text="A Material banner remains visible until the user responds."
+                ActionText="Accept"
+                ActionInvoked="OnBannerActionInvoked" />
+
+            <material:MaterialLabel
+                Margin="0,12,0,0"
+                Text="NEW INPUT AND NAVIGATION"
+                TypeScale="Overline"
+                TextColor="{DynamicResource Material.Color.OnBackground}" />
+
+            <material:MaterialSearchBar
+                x:Name="SampleSearchBar"
+                Placeholder="Search components"
+                SearchButtonPressed="OnSearchButtonPressed" />
+
+            <material:MaterialTabs x:Name="SampleTabs" SelectedIndex="0" />
+            <material:MaterialSegmentedButton x:Name="DensitySegments" SelectedIndex="1" />
+
+            <material:MaterialLinearProgressIndicator Value="0.68" />
+            <material:MaterialLinearProgressIndicator IsIndeterminate="True" />
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                <material:MaterialButton
+                    Text="Open bottom sheet"
+                    ButtonType="Outlined"
+                    Clicked="OnOpenBottomSheetClicked" />
+                <material:MaterialFloatingActionButton
+                    Grid.Column="1"
+                    Clicked="OnFloatingActionClicked">
+                    <material:MaterialFloatingActionButton.Image>
+                        <FontImageSource FontFamily="{x:Static material:MaterialIcons.FontFamily}" Glyph="{x:Static material:MaterialIcons.Star}" />
+                    </material:MaterialFloatingActionButton.Image>
+                </material:MaterialFloatingActionButton>
+            </Grid>
+
+            <material:MaterialLabel
+                Margin="0,12,0,0"
+                Text="TEXT FIELD"
+                TypeScale="Overline"
+                TextColor="{DynamicResource Material.Color.OnBackground}" />
+
+            <material:MaterialTextField
+                Placeholder="Project name"
+                HelperText="Enter a name for the Material sample"
+                MaxLength="40"
+                Text="Material sample" />
+
+            <material:MaterialLabel
+                Margin="0,12,0,0"
+                Text="SELECTION GROUPS"
+                TypeScale="Overline"
+                TextColor="{DynamicResource Material.Color.OnBackground}" />
+
+            <material:MaterialCard Elevation="1" Padding="12">
+                <VerticalStackLayout Spacing="8">
+                    <material:MaterialLabel
+                        Text="Theme"
+                        TypeScale="Subtitle2"
+                        TextColor="{DynamicResource Material.Color.OnSurface}" />
+                    <material:MaterialRadioButtonGroup x:Name="ThemeGroup" />
+                    <material:MaterialLabel
+                        Margin="0,8,0,0"
+                        Text="Components"
+                        TypeScale="Subtitle2"
+                        TextColor="{DynamicResource Material.Color.OnSurface}" />
+                    <material:MaterialCheckboxGroup x:Name="ComponentGroup" />
+                </VerticalStackLayout>
+            </material:MaterialCard>
+
+            <material:MaterialLabel
+                Margin="0,12,0,0"
+                Text="MESSAGES AND DIALOGS"
+                TypeScale="Overline"
+                TextColor="{DynamicResource Material.Color.OnBackground}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="12">
+                <material:MaterialButton
+                    Text="Show snackbar"
+                    ButtonType="Outlined"
+                    Clicked="OnShowSnackbarClicked" />
+                <material:MaterialButton
+                    Grid.Column="1"
+                    Text="Show dialog"
+                    ButtonType="Outlined"
+                    Clicked="OnShowDialogClicked" />
+                <material:MaterialButton
+                    Grid.Row="1"
+                    Grid.ColumnSpan="2"
+                    Text="Show Lottie loading dialog"
+                    ButtonType="Outlined"
+                    Clicked="OnShowLoadingDialogClicked" />
+            </Grid>
+
+            <material:MaterialLabel
+                x:Name="DialogResultLabel"
+                TypeScale="Caption"
+                TextColor="{DynamicResource Material.Color.OnBackground}" />
+
+            <material:MaterialLabel
+                Margin="0,12,0,0"
+                Text="BUTTON VARIANTS"
+                TypeScale="Overline"
+                TextColor="{DynamicResource Material.Color.OnBackground}" />
+
+            <material:MaterialButton
+                x:Name="CounterBtn"
+                Text="Elevated button"
+                ButtonType="Elevated"
+                Clicked="OnCounterClicked"
+                HorizontalOptions="Fill" />
+
+            <material:MaterialButton
+                Text="Flat button"
+                ButtonType="Flat"
+                HorizontalOptions="Fill" />
+
+            <material:MaterialButton
+                Text="Outlined button"
+                ButtonType="Outlined"
+                HorizontalOptions="Fill" />
+
+            <material:MaterialButton
+                Text="Text button"
+                ButtonType="Text"
+                HorizontalOptions="Fill" />
+
+            <material:MaterialLabel
+                Margin="0,12,0,0"
+                Text="Tap the elevated button to exercise its click handler."
+                TypeScale="Caption"
+                TextColor="{DynamicResource Material.Color.OnBackground}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+        <material:MaterialBottomSheet x:Name="SampleBottomSheet">
+            <material:MaterialBottomSheet.SheetContent>
+                <VerticalStackLayout Spacing="12">
+                    <material:MaterialLabel Text="Material bottom sheet" TypeScale="H6" />
+                    <material:MaterialLabel
+                        Text="Bottom sheets present supporting actions without leaving the current page."
+                        TypeScale="Body1" />
+                    <material:MaterialButton
+                        Text="Close"
+                        ButtonType="Text"
+                        HorizontalOptions="End"
+                        Clicked="OnCloseBottomSheetClicked" />
+                </VerticalStackLayout>
+            </material:MaterialBottomSheet.SheetContent>
+        </material:MaterialBottomSheet>
+    </Grid>
+</ContentPage>
