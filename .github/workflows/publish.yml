@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       version_override:
-        description: 'Optional package version override (e.g., 1.0.0)'
+        description: 'Optional package version override (e.g., 1.0.0 or 1.0.0-preview.1)'
         required: false
         type: string
 
@@ -36,10 +36,16 @@ jobs:
 
       - name: Build and Pack Library
         run: |
-          $versionParam = ""
+          $version = ""
           if ("${{ inputs.version_override }}" -ne "") {
-            $versionParam = "-p:PackageVersion=${{ inputs.version_override }}"
+            $version = "${{ inputs.version_override }}"
+          } elseif ("${{ github.ref_type }}" -eq "tag") {
+            $version = "${{ github.ref_name }}".TrimStart('v')
           }
+          
+          $versionParam = if ($version -ne "") { "-p:PackageVersion=$version -p:Version=$version" } else { "" }
+          Write-Host "Building and packing with version args: $versionParam"
+          
           dotnet pack src/MAUI.Material/MAUI.Material.csproj -c Release -o ./artifacts $versionParam
           Get-ChildItem -Path ./artifacts
 
