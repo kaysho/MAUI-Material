@@ -46,10 +46,13 @@ jobs:
             $version = "${{ github.ref_name }}".TrimStart('v')
           }
           
-          $versionParam = if ($version -ne "") { "-p:PackageVersion=$version -p:Version=$version" } else { "" }
-          Write-Host "Building and packing with version args: $versionParam"
-          
-          dotnet pack src/MAUI.Material/MAUI.Material.csproj -c Release -o ./artifacts --no-restore $versionParam
+          if ($version -ne "") {
+            Write-Host "Building and packing with version: $version"
+            dotnet pack src/MAUI.Material/MAUI.Material.csproj -c Release -o ./artifacts --no-restore "-p:PackageVersion=$version"
+          } else {
+            Write-Host "Building and packing with default version from csproj"
+            dotnet pack src/MAUI.Material/MAUI.Material.csproj -c Release -o ./artifacts --no-restore
+          }
           Get-ChildItem -Path ./artifacts
 
       - name: NuGet OIDC Login (Trusted Publishing)
