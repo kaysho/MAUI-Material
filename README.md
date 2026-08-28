@@ -1,10 +1,10 @@
-# MAUI.Material
+# Material.MAUI
 
 A modern, comprehensive port and evolution of **XF.Material** for **.NET MAUI**.
 
-`MAUI.Material` provides a complete library of Material Design (Material 2/3 inspired) UI controls, dynamic theme management, typography scales, customizable surfaces, elevated cards, and a powerful modal dialog/snackbar system for cross-platform .NET MAUI applications.
+`Material.MAUI` provides a complete library of Material Design (Material 2/3 inspired) UI controls, dynamic theme management, typography scales, customizable surfaces, elevated cards, and a powerful modal dialog/snackbar system for cross-platform .NET MAUI applications.
 
-[![NuGet Version](https://img.shields.io/nuget/v/Kaysho.MAUI.Material.svg?style=flat-square)](https://www.nuget.org/packages/Kaysho.MAUI.Material)
+[![NuGet Version](https://img.shields.io/nuget/v/Material.MAUI.svg?style=flat-square)](https://www.nuget.org/packages/Material.MAUI)
 [![Platform Support](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20MacCatalyst%20%7C%20Windows-blue?style=flat-square)](#platform-support)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 
@@ -68,13 +68,13 @@ A modern, comprehensive port and evolution of **XF.Material** for **.NET MAUI**.
 Add the NuGet package to your .NET MAUI application project:
 
 ```bash
-dotnet add package Kaysho.MAUI.Material
+dotnet add package Material.MAUI
 ```
 
 Or via the Package Manager Console:
 
 ```powershell
-Install-Package Kaysho.MAUI.Material
+Install-Package Material.MAUI
 ```
 
 ---

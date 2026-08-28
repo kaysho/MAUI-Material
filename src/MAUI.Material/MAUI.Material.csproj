@@ -13,11 +13,11 @@
 		<AssemblyName>MAUI.Material</AssemblyName>
 		
 		<!-- NuGet Package Metadata -->
-		<PackageId>Kaysho.MAUI.Material</PackageId>
+		<PackageId>Material.MAUI</PackageId>
 		<Version>1.0.0</Version>
 		<Authors>Damilola Shopeyin</Authors>
 		<Company>kaysho</Company>
-		<Title>Kaysho.MAUI.Material</Title>
+		<Title>Material.MAUI</Title>
 		<Description>Material Design controls, dynamic theming, typography, modal dialogs, and snackbars for .NET MAUI.</Description>
 		<PackageTags>dotnet-maui;maui;material;material-design;xf-material;controls;dialogs;snackbars;theming;ui</PackageTags>
 		<PackageProjectUrl>https://github.com/kaysho/MAUI-Material</PackageProjectUrl>
