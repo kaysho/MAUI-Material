@@ -11,16 +11,24 @@
 		<Nullable>enable</Nullable>
 		<RootNamespace>MAUI.Material</RootNamespace>
 		<AssemblyName>MAUI.Material</AssemblyName>
+		
+		<!-- NuGet Package Metadata -->
 		<PackageId>MAUI.Material</PackageId>
-		<Description>Material Design resources and controls for .NET MAUI.</Description>
-		<PackageTags>dotnet-maui;maui;material-design</PackageTags>
+		<Version>1.0.0</Version>
+		<Authors>Damilola Shopeyin</Authors>
+		<Company>kaysho</Company>
+		<Title>MAUI.Material</Title>
+		<Description>Material Design controls, dynamic theming, typography, modal dialogs, and snackbars for .NET MAUI.</Description>
+		<PackageTags>dotnet-maui;maui;material;material-design;xf-material;controls;dialogs;snackbars;theming;ui</PackageTags>
+		<PackageProjectUrl>https://github.com/kaysho/MAUI-Material</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/kaysho/MAUI-Material</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 
-		<!-- Enable XAML source generation for faster build times and improved performance.
-		     This generates C# code from XAML at compile time instead of runtime inflation.
-		     To disable, remove this line.
-		     For individual files, you can override by setting Inflator metadata:
-		       <MauiXaml Update="MyPage.xaml" Inflator="Default" /> (reverts to defaults: Runtime for Debug, XamlC for Release)
-		       <MauiXaml Update="MyPage.xaml" Inflator="Runtime" /> (force runtime inflation) -->
+		<!-- Enable XAML source generation for faster build times and improved performance. -->
 		<MauiXamlInflator>SourceGen</MauiXamlInflator>
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
@@ -37,6 +45,11 @@
 
 	<ItemGroup>
 		<MauiFont Include="Resources\Fonts\*" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\README.md" Pack="true" PackagePath="\" />
+		<None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
 	</ItemGroup>
 
 </Project>
