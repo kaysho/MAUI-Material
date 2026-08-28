@@ -56,6 +56,7 @@ jobs:
           Get-ChildItem -Path ./artifacts
 
       - name: NuGet OIDC Login (Trusted Publishing)
+        id: login
         uses: NuGet/login@v1
         with:
           user: ${{ vars.NUGET_OWNER || github.repository_owner }}
@@ -68,5 +69,5 @@ jobs:
           }
           foreach ($pkg in $packages) {
             Write-Host "Publishing $($pkg.FullName)..."
-            dotnet nuget push $pkg.FullName --source https://api.nuget.org/v3/index.json --skip-duplicate
+            dotnet nuget push $pkg.FullName --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
           }
