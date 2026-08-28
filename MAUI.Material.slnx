@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/sample/" />
+  <Folder Name="/src/">
+    <Project Path="src/MAUI.Material/MAUI.Material.csproj" />
+  </Folder>
+</Solution>
