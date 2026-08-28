@@ -41,6 +41,7 @@ jobs:
             $versionParam = "-p:PackageVersion=${{ inputs.version_override }}"
           }
           dotnet pack src/MAUI.Material/MAUI.Material.csproj -c Release -o ./artifacts $versionParam
+          Get-ChildItem -Path ./artifacts
 
       - name: NuGet OIDC Login (Trusted Publishing)
         uses: NuGet/login@v1
@@ -49,4 +50,11 @@ jobs:
 
       - name: Publish to NuGet.org
         run: |
-          dotnet nuget push ./artifacts/*.nupkg --source https://api.nuget.org/v3/index.json --skip-duplicate
+          $packages = Get-ChildItem -Path ./artifacts | Where-Object { $_.Extension -eq '.nupkg' }
+          if ($packages.Count -eq 0) {
+            throw "No .nupkg package files found in ./artifacts"
+          }
+          foreach ($pkg in $packages) {
+            Write-Host "Publishing $($pkg.FullName)..."
+            dotnet nuget push $pkg.FullName --source https://api.nuget.org/v3/index.json --skip-duplicate
+          }
