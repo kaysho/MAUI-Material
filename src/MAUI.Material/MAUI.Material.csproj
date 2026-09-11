@@ -44,7 +44,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<MauiFont Include="Resources\Fonts\*" />
+		<EmbeddedResource Include="Resources\Fonts\materialicons.ttf" LogicalName="MAUI.Material.Resources.Fonts.materialicons.ttf" />
 	</ItemGroup>
 
 	<ItemGroup>
