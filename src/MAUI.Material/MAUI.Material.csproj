@@ -44,10 +44,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<EmbeddedResource Include="Resources\Fonts\materialicons.ttf" LogicalName="MAUI.Material.Resources.Fonts.materialicons.ttf" />
+		<MauiFont Include="Resources\Fonts\*" />
 	</ItemGroup>
 
 	<ItemGroup>
+		<None Include="Resources\Fonts\materialicons.ttf" Pack="true" PackagePath="Resources\Fonts\;build\Resources\Fonts\;buildTransitive\Resources\Fonts\" />
+		<None Include="build\Material.MAUI.targets" Pack="true" PackagePath="build\Material.MAUI.targets;buildTransitive\Material.MAUI.targets" />
 		<None Include="..\..\README.md" Pack="true" PackagePath="\" />
 		<None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
 	</ItemGroup>

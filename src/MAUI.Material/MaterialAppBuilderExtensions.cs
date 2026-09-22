@@ -18,10 +18,8 @@ public static class MaterialAppBuilderExtensions
         builder.UseSkiaSharp();
         builder.ConfigureFonts(fonts =>
         {
-            var assembly = typeof(MaterialAppBuilderExtensions).Assembly;
-            const string resourceName = "MAUI.Material.Resources.Fonts.materialicons.ttf";
-            fonts.AddEmbeddedResourceFont(assembly, resourceName, MaterialIcons.FontFamily);
-            fonts.AddEmbeddedResourceFont(assembly, resourceName, "MaterialIcons");
+            fonts.AddFont("materialicons.ttf", MaterialIcons.FontFamily);
+            fonts.AddFont("materialicons.ttf", "MaterialIcons");
         });
         ImageHandler.Mapper.AppendToMapping(
             nameof(MaterialIcon.TintColor),

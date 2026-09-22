@@ -107,8 +107,9 @@ public static class MauiProgram
 }
 ```
 
-The Material Design icon font is embedded in the library assembly and registered by
-`UseMauiMaterial()`. It ships inside the NuGet package's DLLs; you do not need to copy
+The Material Design icon font is bundled with the library and automatically configured by
+`UseMauiMaterial()`. When consuming the NuGet package, MSBuild targets automatically include
+`materialicons.ttf` as a `MauiFont` in your application build; you do not need to copy
 `materialicons.ttf` into your application's resources or register it separately.
 
 ### 2. Initialize Resources
